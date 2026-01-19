@@ -21,11 +21,5 @@ ac-solver/wandb/
 ac-solver/.vscode/
 ac-solver/.pytest_cache/
 
-darwin/__pycache__/
-
-darwin/darwin/__pycache__/
-
-darwin/darwin2/__pycache__/
-
 slurm/*.out
 slurm/*.err

@@ -1,9 +1,8 @@
 # Groups-RL
 
-This repo bundles two working codebases used in our experiments:
+This repo bundles the AC-Solver codebase and supporting workflows used in our experiments:
 
 - `ac-solver/`: PPO + search on the Andrews-Curtis environment, with extra tooling for demos, behavior cloning, self-imitation learning, and horizon curricula.
-- `darwin/`: program-evolving search driven by a local LLM endpoint (Qwen 3B Instruct in our setup).
 - `slurm/`: cluster job scripts used on Amarel.
 
 Nothing in here depends on private data. Model weights and large outputs are intentionally excluded.
@@ -13,7 +12,6 @@ Nothing in here depends on private data. Model weights and large outputs are int
 ```
 .
 ├── ac-solver/        PPO + AC environment code
-├── darwin/           program evolution code (darwin + darwin2)
 ├── slurm/            job scripts for Amarel
 └── README.md         this file
 ```
@@ -28,7 +26,7 @@ Local machine:
 Cluster (Amarel or similar):
 - Slurm
 - A conda install under your home or scratch
-- A GPU node for LLM serving (Darwin); AC-Solver is mostly CPU-bound
+- AC-Solver is mostly CPU-bound; a GPU is optional
 
 ## AC-Solver: setup and usage
 
@@ -137,41 +135,6 @@ Each run writes a CSV to `outputs/metrics_*/ppo_metrics_*.csv`. The most importa
 - `charts/solved`: number of distinct presentations solved
 - `charts/highest_solved`: highest solved index
 - `charts/global_step`: total environment interactions
-
-## Darwin: setup and usage (local or cluster)
-
-Darwin expects an LLM endpoint (we used a local `gpt-server` backed by Qwen 3B Instruct).
-
-### 1) Create a Python env
-
-```
-cd darwin
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-### 2) Start an LLM server (example)
-
-If you run on a GPU node with a local model, start the server in the background:
-
-```
-gpt-server > ~/gpt-server.log 2>&1 &
-```
-
-Check readiness:
-
-```
-curl -s http://127.0.0.1:8000/health
-```
-
-### 3) Run Darwin
-
-```
-python run.py
-```
-
-Darwin reads its spec from `monotone_k_spec.py`. The sample logs live under the `darwin_test_*` folders (created by the runner) and `samples.log`.
 
 ## Amarel (Slurm) workflows
 
