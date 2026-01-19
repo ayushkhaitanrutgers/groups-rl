@@ -5,14 +5,12 @@ This repo bundles the AC-Solver codebase and supporting workflows used in our ex
 - `ac-solver/`: PPO + search on the Andrews-Curtis environment, with extra tooling for demos, behavior cloning, self-imitation learning, and horizon curricula.
 - `slurm/`: cluster job scripts used on Amarel.
 
-Nothing in here depends on private data. Model weights and large outputs are intentionally excluded.
-
 ## Repo layout
 
 ```
 .
 ├── ac-solver/        PPO + AC environment code
-├── slurm/            job scripts for Amarel
+├── slurm/            job scripts for Amarel. Note that Amarel is the Rutgers cluster. Modidy as needed for other clusters.
 └── README.md         this file
 ```
 
